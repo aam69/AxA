@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 1 Year, My Love ❤️</title>
+<meta name="theme-color" content="#ff2d55">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0a13;
+    --card:#1a121f;
+    --ink:#fff3f8;
+    --muted:#ffd7e5;
+    --accent:#ff2d55;
+    --accent2:#ff7aa2;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:radial-gradient(1200px 800px at 80% -10%,#20111a 0%,#0f0a13 60%);
+    color:var(--ink); font-family:Poppins,system-ui,Segoe UI,Roboto,Arial;
+    overflow-x:hidden;
+  }
+  header{
+    padding:56px 20px 24px; text-align:center; position:relative;
+  }
+  .title{
+    font-family:"Playfair Display",serif; font-size: clamp(28px,6vw,64px);
+    margin:0; line-height:1.05; letter-spacing:.5px;
+    background:linear-gradient(45deg,var(--muted),#fff,var(--muted));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .subtitle{margin:8px 0 0; opacity:.9}
+  .badge{
+    display:inline-block; margin-top:14px; padding:8px 14px; border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#12070d; font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:1px;
+  }
+
+  main{width:min(980px,92%); margin:18px auto 80px; display:grid; gap:18px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px; padding:18px; position:relative; overflow:hidden;
+    backdrop-filter: blur(6px);
+  }
+  .hero{
+    display:grid; gap:12px; align-items:center;
+    grid-template-columns: 1fr; text-align:center;
+  }
+  .heartline{font-size:40px; line-height:1}
+  .typewriter{
+    font-size: clamp(18px,3.7vw,26px); line-height:1.5; min-height:3lh; white-space:pre-wrap
+  }
+  .count{
+    font-size: clamp(28px,5vw,42px); font-weight:800;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .btn{
+    border:none; padding:12px 18px; border-radius:12px; font-weight:700;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#19060d; cursor:pointer; box-shadow:0 10px 30px rgba(255,45,85,.25);
+    transition:transform .08s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .btn.ghost{
+    background:transparent; color:var(--ink); border:1px solid rgba(255,255,255,.18)
+  }
+  .timeline{display:grid; gap:14px}
+  .t-item{
+    display:grid; grid-template-columns: 40px 1fr; gap:12px; align-items:start;
+  }
+  .dot{
+    width:40px; height:40px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff 0%,#ffe3ec 35%,var(--accent) 36%,var(--accent2) 100%);
+    box-shadow:0 8px 30px rgba(255,45,85,.35);
+  }
+  .t-card{
+    background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:12px 14px;
+  }
+  h3{margin:4px 0 8px; font-size:18px}
+  .when{font-size:12px; letter-spacing:.6px; opacity:.9; text-transform:uppercase}
+
+  .gallery{display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:10px}
+  .ph{
+    aspect-ratio:1/1; border-radius:14px; overflow:hidden; position:relative; cursor:pointer;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .ph img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.05) saturate(1.15)}
+  .ph::after{
+    content:"❤"; position:absolute; right:8px; bottom:6px; font-size:14px;
+    text-shadow:0 2px 6px rgba(0,0,0,.6);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 class="title">Happy 1 Year Anniversary 💞</h1>
+  <p class="subtitle"><span id="names">You & Her</span></p>
+  <span class="badge">Since <span id="since"></span> — <span id="daysTogether">0</span> days together</span>
+</header>
+
+<main>
+  <section class="card hero">
+    <div class="heartline">💗 💗 💗</div>
+    <div class="typewriter" id="typewriter"></div>
+    <div class="cta-row">
+      <button class="btn" id="confettiBtn">Celebrate 🎉</button>
+      <button class="btn ghost" id="openLetter">Read my letter 💌</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Our little timeline</h3>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="card">
+    <h3>Moments I love</h3>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="madeby">Made with ❤️ by <span id="madeBy">You</span>.</div>
+</footer>
+
+<!-- Letter Modal -->
+<div class="modal" id="letterModal">
+  <div class="inner">
+    <button class="close" id="closeLetter">×</button>
+    <h2>My Letter to You 💌</h2>
+    <p id="letterText" style="line-height:1.7; white-space:pre-wrap"></p>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  couple: { you: "Aryan", her: "Anjali" },
+  startDate: "2024-08-17",
+  madeBy: "Aryan Mishra",
+  loveNote: [
+    "One year ago, you walked into my life…",
+    "and suddenly, everything felt softer, lighter, sweeter.",
+    "Thank you for your patience, your smile, your weird jokes 😄",
+    "You are the <b>most beautiful gift given by God to me</b> ✨",
+    "I choose you yesterday, today, and every tomorrow. 💍",
+    "Happy 1st Anniversary, my love. 💖"
+  ],
+  timeline: [
+    { when: "First Hello", date: "2024-08-17", text: "We started talking. I still remember that exact feeling." },
+    { when: "First Date", date: "2024-08-20", text: "Our first movie date 🍿 — I’ll never forget those smiles." },
+    { when: "Special Day", date: "2024-09-05", text: "A day forever close to our hearts 💖" }
+  ],
+  gallery: [
+    { src: "romtext1.jpg", alt:"Us together" }
+  ],
+  letter: `My dearest Anjali,
+
+One year sounds small, but with you it feels full: of shared jokes, sodha sadhi , shared secrets, and shared silences that say “I’m home.” Thank you for choosing me on ordinary days and on the messy ones, too. I love your kindness, you r gift from god to me, your random cute faces, and the way you say my name.
+
+Let’s keep learning each other—slowly, forever. I promise patience, partnership, and a lifetime of tiny surprises.
+I LOVE YOU❤️
+Always yours,
+Aryan`
+};
+
+const $ = (q,root=document)=>root.querySelector(q);
+
+function fmtDate(d){return new Date(d).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});}
+function daysSince(d){return Math.floor((Date.now()-new Date(d))/86400000);}
+
+(function initHeader(){
+  $("#names").textContent = `${CONFIG.couple.you} × ${CONFIG.couple.her}`;
+  $("#since").textContent = fmtDate(CONFIG.startDate);
+  $("#daysTogether").textContent = daysSince(CONFIG.startDate);
+  $("#madeBy").textContent = CONFIG.madeBy;
+})();
+
+(async function typewriter(){
+  const el=$("#typewriter");
+  for(const line of CONFIG.loveNote){
+    await new Promise(res=>{
+      let i=0, t=setInterval(()=>{
+        el.innerHTML=line.slice(0,++i);
+        if(i>=line.length){clearInterval(t);setTimeout(res,700);}
+      },30);
+    });
+    el.innerHTML+="<br>";
+  }
+})();
+
+(function renderTimeline(){
+  const wrap=$("#timeline");wrap.innerHTML="";
+  CONFIG.timeline.forEach(item=>{
+    wrap.innerHTML+=`<div class="t-item">
+      <div class="dot"></div>
+      <div class="t-card"><div class="when">${item.when} · ${fmtDate(item.date)}</div><div>${item.text}</div></div>
+    </div>`;
+  });
+})();
+
+(function renderGallery(){
+  const g=$("#gallery"); g.innerHTML="";
+  CONFIG.gallery.forEach((p,i)=>{
+    g.innerHTML+=`<div class="ph"><img src="${p.src}" alt="${p.alt}"></div>`;
+  });
+})();
+
+document.getElementById("openLetter").addEventListener("click",()=>{
+  document.getElementById("letterText").textContent=CONFIG.letter;
+  document.getElementById("letterModal").classList.add("open");
+});
+document.getElementById("closeLetter").addEventListener("click",()=>{
+  document.getElementById("letterModal").classList.remove("open");
+});
+</script>
+</body>
+</html>
